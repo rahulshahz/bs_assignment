@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  elpais-scraper:
+    build: .
+    environment:
+      - BROWSERSTACK_USERNAME=${BROWSERSTACK_USERNAME}
+      - BROWSERSTACK_ACCESS_KEY=${BROWSERSTACK_ACCESS_KEY}
+      - RAPIDAPI_KEY=${RAPIDAPI_KEY}
+    volumes:
+      - ./images:/app/images
+    container_name: elpais-scraper
+    restart: unless-stopped
